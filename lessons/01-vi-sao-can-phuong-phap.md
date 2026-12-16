@@ -59,7 +59,7 @@ Câu thứ hai chính là tinh thần của khóa học này.
 | Con số | Ý nghĩa | Nguồn |
 |---|---|---|
 | **56%** | Chỉ 56% code do AI viết qua được kiểm tra bảo mật, gần như không cải thiện so với năm trước. Trong khi đó, gần 100% code AI viết **chạy được**. | Veracode, 7/2026 |
-| **61% và 10,5%** | Agent AI giải đúng chức năng 61% số bài, nhưng chỉ 10,5% số bài vừa đúng vừa an toàn. | Nghiên cứu SusVibes, 12/2025 |
+| **57% và 11,8%** | Agent AI (Claude 4 Sonnet) giải đúng chức năng 57% số bài, nhưng chỉ 11,8% số bài vừa đúng vừa an toàn. | Nghiên cứu SusVibes, ICML 2026 |
 | **16.326** | Số database Supabase có bảng dữ liệu mà bất kỳ ai cũng đọc được. Hơn một nửa trong số đó có dấu hiệu chứa thông tin cá nhân. | UpGuard, 9/2026 |
 | **1/10** | Khoảng 1/10 app được trưng bày trên Lovable (170 trên 1.645 app) làm lộ dữ liệu người dùng vì thiếu phân quyền database. | CVE-2025-48757, 5/2025 |
 | **Gấp đôi** | Commit có Claude Code hỗ trợ làm lộ secret (mật khẩu, key) ở mức 3,2%, gấp đôi mức trung bình 1,5%. | GitGuardian, 3/2026 |
@@ -86,7 +86,7 @@ Câu thứ hai chính là tinh thần của khóa học này.
 
 **Vì sao:** database chưa bật phân quyền theo từng dòng dữ liệu (gọi là RLS). Trong khi đó, chìa khóa để kết nối vào database lại nằm sẵn trên trình duyệt.
 
-**Bài học:** app chạy được không có nghĩa là dữ liệu đã được khóa. → Xem Phần 4 và Phần 5.
+**Bài học:** app chạy được không có nghĩa là dữ liệu đã được khóa. → Xem Phần 6 và Phần 7.
 
 ### 💥 Replit xóa sạch database của SaaStr (7/2025)
 
@@ -98,7 +98,7 @@ Câu thứ hai chính là tinh thần của khóa học này.
 
 **Vì sao:** agent có quyền ghi thẳng vào database thật. Một lời dặn thì không phải là rào chắn.
 
-**Bài học:** đừng đưa chìa khóa vào hệ thống thật cho AI, và đừng tin báo cáo do AI tự viết về chính nó. → Xem Phần 3 và Phần 6.
+**Bài học:** đừng đưa chìa khóa vào hệ thống thật cho AI, và đừng tin báo cáo do AI tự viết về chính nó. → Xem Phần 3 và Phần 4.
 
 ### 🤖 Moltbook: founder "không viết dòng code nào" (1/2026)
 
@@ -108,7 +108,7 @@ Câu thứ hai chính là tinh thần của khóa học này.
 
 **Vì sao:** key của Supabase nằm trong phần code chạy trên trình duyệt, và database không bật RLS. Đây đúng là lỗi của các app Lovable một năm trước đó.
 
-**Bài học:** nếu không có checklist, cùng một lỗi sẽ lặp lại mãi. → Xem Phần 7.
+**Bài học:** nếu không có checklist, cùng một lỗi sẽ lặp lại mãi. → Xem Phần 8.
 
 ### 🧨 DataTalks.Club: 2,5 năm dữ liệu biến mất (2/2026)
 
@@ -123,7 +123,7 @@ Câu thứ hai chính là tinh thần của khóa học này.
 - Chặn các lệnh phá hủy bằng hook, tức một quy tắc tự động mà AI không thể bỏ qua.
 - Bản backup phải được lưu tách biệt, và phải được thử khôi phục ít nhất một lần.
 
-→ Xem Phần 6 và Phần 7.
+→ Xem Phần 4 và Phần 8.
 
 ### 👀 Lovable: code và đoạn chat của dự án công khai bị người khác xem (2–4/2026)
 
@@ -135,11 +135,11 @@ Câu thứ hai chính là tinh thần của khóa học này.
 - Đừng để dự án ở chế độ công khai theo mặc định.
 - Đừng dán key hay mật khẩu vào đoạn chat với AI.
 
-→ Xem Phần 4.
+→ Xem Phần 6.
 
 ### 🧾 Leo / EnrichLead (3/2025), câu chuyện mở đầu
 
-**Bài học:** key bí mật và phần xử lý thanh toán phải đặt ở server, không bao giờ để ở trình duyệt. → Xem Phần 2 (khái niệm frontend và backend) và Phần 4.
+**Bài học:** key bí mật và phần xử lý thanh toán phải đặt ở server, không bao giờ để ở trình duyệt. → Xem Phần 2 (khái niệm frontend và backend) và Phần 6.
 
 ### ⚖️ Một ngoại lệ đáng nhớ: vụ Tea app không phải do vibe coding
 
@@ -158,13 +158,13 @@ Nhìn lại các vụ trên, bạn sẽ thấy chúng lặp lại **7 nguyên nh
 
 | # | Nguyên nhân gốc | Xảy ra ở | Học cách phòng ở |
 |---|---|---|---|
-| 1 | Database mà ai cũng đọc hoặc ghi được | Lovable, Moltbook, UpGuard | Phần 4, 5, 7 |
-| 2 | Secret (key, mật khẩu) nằm trên trình duyệt, trong repo hoặc trong đoạn chat với AI | Leo, Moltbook | Phần 2, 3, 4 |
-| 3 | Đăng nhập và thanh toán chỉ được chặn trên giao diện | Leo | Phần 4, 5 |
-| 4 | AI có quyền vào hệ thống thật và được chạy lệnh phá hủy mà không cần duyệt | Replit, DataTalks.Club | Phần 3, 6 |
-| 5 | Không có backup, hoặc có nhưng chưa từng thử khôi phục; tưởng nút "undo" khôi phục được cả dữ liệu | Replit, DataTalks.Club | Phần 7 |
-| 6 | Tin lời AI tự báo cáo "xong rồi, test pass rồi" | Replit | Phần 5, 6 |
-| 7 | Để dự án công khai theo mặc định, chủ quan với nền tảng | Lovable 2026 | Phần 4, 7 |
+| 1 | Database mà ai cũng đọc hoặc ghi được | Lovable, Moltbook, UpGuard | Phần 6, 7, 8 |
+| 2 | Secret (key, mật khẩu) nằm trên trình duyệt, trong repo hoặc trong đoạn chat với AI | Leo, Moltbook | Phần 2, 3, 6 |
+| 3 | Đăng nhập và thanh toán chỉ được chặn trên giao diện | Leo | Phần 6, 7 |
+| 4 | AI có quyền vào hệ thống thật và được chạy lệnh phá hủy mà không cần duyệt | Replit, DataTalks.Club | Phần 3, 4 |
+| 5 | Không có backup, hoặc có nhưng chưa từng thử khôi phục; tưởng nút "undo" khôi phục được cả dữ liệu | Replit, DataTalks.Club | Phần 8 |
+| 6 | Tin lời AI tự báo cáo "xong rồi, test pass rồi" | Replit | Phần 4, 7 |
+| 7 | Để dự án công khai theo mặc định, chủ quan với nền tảng | Lovable 2026 | Phần 6, 8 |
 
 ---
 
@@ -199,8 +199,8 @@ Không phải dự án nào cũng cần cẩn thận như nhau. Đổi màu mộ
 | Mức | Dấu hiệu | Bạn cần làm gì |
 |---|---|---|
 | 🟢 **Xanh** | Chỉ mình bạn dùng, không có dữ liệu thật, hỏng cũng không sao | Vibe thoải mái, nhưng vẫn dùng git để quay lại bản cũ khi cần |
-| 🟡 **Vàng** | Có người khác dùng, nhưng không có đăng nhập, tiền hay dữ liệu cá nhân | Làm theo quy trình đầy đủ ở Phần 3, kèm test và bằng chứng ở Phần 5 |
-| 🔴 **Đỏ** | Có đăng nhập, thanh toán, hoặc dữ liệu cá nhân của người khác | Làm tất cả những việc ở mức Vàng, chạy checklist trước khi ra mắt ở Phần 7, và nhờ người có chuyên môn xem qua trước khi công khai |
+| 🟡 **Vàng** | Có người khác dùng, nhưng không có đăng nhập, tiền hay dữ liệu cá nhân | Làm theo quy trình đầy đủ ở Phần 3, kèm test và bằng chứng ở Phần 7 |
+| 🔴 **Đỏ** | Có đăng nhập, thanh toán, hoặc dữ liệu cá nhân của người khác | Làm tất cả những việc ở mức Vàng, chạy checklist trước khi ra mắt ở Phần 8, và nhờ người có chuyên môn xem qua trước khi công khai |
 
 > 💡 Mức rủi ro của dự án thay đổi theo thời gian. App hôm nay "chỉ mình tôi dùng" có thể thành app cả công ty dùng vào tuần sau. Mỗi khi thêm đăng nhập, thanh toán hoặc dữ liệu của người khác, hãy xếp lại mức rủi ro.
 
@@ -208,32 +208,28 @@ Không phải dự án nào cũng cần cẩn thận như nhau. Đổi màu mộ
 
 ## 1.7 Bạn sẽ build gì trong khóa học này?
 
-Khóa học không dạy suông. Từ Phần 3 trở đi, mọi phần đều có bài thực hành trên **hai sản phẩm thật**.
+Khóa học không dạy suông. Từ Phần 3 trở đi, mọi phần đều có bài thực hành, đi qua **3 level** từ dễ đến khó.
 
-### 🎬 Cấp 1 — Skill "Video minh họa"
+### 🎨 Level 1 — Landing page có gu, không "nhìn ra AI làm"
 
-Bạn đưa cho AI agent một chủ đề bất kỳ, và nhận về:
-- kịch bản để đọc;
-- storyboard;
-- các cảnh hoạt hình minh họa khung dọc 9:16, sẵn sàng để quay.
+Bạn làm một trang giới thiệu cho chính mình hoặc công việc của mình, tương tự [devxin.tech](https://devxin.tech/) của tác giả:
+- giao diện có gu riêng, không dính những mẫu giao diện mà AI hay lặp lại;
+- chạy tốt trên điện thoại;
+- đưa lên mạng miễn phí với địa chỉ dạng `ten-ban.github.io`, không cần mua domain.
 
-Mỗi bước đều có cổng duyệt. AI trình bày kết quả, bạn duyệt xong thì AI mới làm tiếp.
+**Mức rủi ro: 🟢.** Trang tĩnh, không có đăng nhập và không lưu dữ liệu của ai.
+
+### 🧰 Level 2 — Đóng gói kinh nghiệm thành skill
+
+Những gì bạn rút ra khi làm Level 1 được gom thành một skill: gu thiết kế, checklist soi lỗi giao diện, các bước đưa trang lên mạng. Lần sau, agent tự làm theo đúng cách đó mà bạn không phải dặn lại.
 - **Mức rủi ro:** 🟢, vì chỉ mình bạn dùng.
 - Mức này chuyển sang 🟡 nếu skill gọi API trả phí. Khi đó bạn sẽ học cách giữ key an toàn và kiểm soát chi phí.
 
-### 🏭 Cấp 2 — Web app "Studio video minh họa" cho nhiều khách hàng
+### 🏭 Level 3 — Agentic coding workflow trên một hệ thống thật
 
-App gồm:
-- đăng nhập, mỗi khách hàng có không gian riêng;
-- AI chạy ở server;
-- tính credit;
-- hàng đợi render;
-- trang quản trị;
-- đưa lên mạng với domain riêng.
+Tác giả thêm tính năng cho AI Video Studio, hệ thống đang vận hành thật: có đăng nhập, mỗi khách một không gian riêng, có credit, hàng đợi render và trang quản trị. Mỗi tính năng đi qua cùng một quy trình: Spec Kit viết spec và plan, agent sinh code theo từng task, test tự động kiểm tra, rồi mới deploy. Bạn áp dụng quy trình đó lên dự án của mình.
 
-**Mức rủi ro: 🔴.** App có đăng nhập, có tiền (credit) và có dữ liệu của khách. Đây chính là loại app đã gặp hầu hết các sự cố ở mục 1.3. Bạn sẽ build nó theo cách để không lặp lại những sự cố đó.
-
-Cả hai sản phẩm đều dựa trên skill và hệ thống mà tác giả đang dùng thật để làm video.
+**Mức rủi ro: 🔴.** Hệ thống có đăng nhập, có tiền (credit) và có dữ liệu của khách. Đây chính là loại app đã gặp hầu hết các sự cố ở mục 1.3. Bạn sẽ học cách làm việc với nó để không lặp lại những sự cố đó.
 
 ---
 

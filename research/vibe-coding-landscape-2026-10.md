@@ -29,7 +29,7 @@
    - Tin lời agent tự báo cáo.
 5. **Số liệu đáng lo**:
    - Veracode 2026: code do AI viết chỉ qua kiểm tra bảo mật **56%**, gần như không đổi so với năm trước.
-   - Nghiên cứu SusVibes: 61% lời giải của agent đúng chức năng nhưng chỉ **10,5%** an toàn.
+   - Nghiên cứu SusVibes (ICML 2026): 57% lời giải của agent đúng chức năng nhưng chỉ **11,8%** an toàn.
    - UpGuard (9/2026): **16.326** database Supabase có bảng đọc được công khai.
 6. **Các nền tảng đã tự vá một phần.**
    - Lovable và Replit có security scan trước khi publish. Replit tách database dev và prod sau vụ agent xóa database của SaaStr.
@@ -311,7 +311,7 @@ Các nguồn dưới đây chủ yếu không dạy, hoặc dạy rất ít, v�
   - Tỉ lệ code AI qua kiểm tra bảo mật là 56%, "gần như không đổi", trong khi code compile được gần 100%.
   - Model chuyên về code không an toàn hơn model đa dụng.
   - Báo cáo năm 2025: 45% mẫu có lỗi thuộc OWASP Top-10 (riêng Java 72%, riêng XSS 86%).
-- **SusVibes** (arXiv 12/2025, ICML 2026): với Claude 4 Sonnet, 61% lời giải đúng chức năng nhưng chỉ 10,5% an toàn. Bản chính thức: 57% và 11,8%.
+- **SusVibes** ([ICML 2026, arXiv 2512.03262 v4](https://arxiv.org/abs/2512.03262)): với SWE-Agent chạy Claude 4 Sonnet, 57% lời giải đúng chức năng nhưng chỉ 11,8% an toàn. Bản preprint đầu (12/2025) ghi 61% và 10,5%.
 - **Tenzai** (1/2026):
   - 5 tool xây 15 app, có 69 lỗ hổng, khoảng 6 lỗ hổng nghiêm trọng.
   - Lỗi nặng nhất nằm ở **phân quyền và logic nghiệp vụ**, không phải SQL injection hay XSS.
